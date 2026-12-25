@@ -6,13 +6,13 @@ Experimental browser-only body-weight estimation for consenting adults, cattle, 
 
 ## Modes
 
-- **Quick guess:** Capture front and side photos, with optional back view for humans. No inputs required beyond subject type. A stated illustrative height assumption sets the scale; the displayed range is a height sensitivity scenario, not a validated prediction interval.
+- **Quick guess:** Take or upload one photo. Two distinct complete views can support rough silhouette geometry with an assumed height. If the pose is seated, the subject is cropped, or a second view is unavailable, a clearly labelled category or breed reference range is shown instead; this is not an individual weight prediction. For dogs, optional MobileNet breed suggestions and a small set of selectable breeds can use published adult breed standards.
 - **Detailed estimate:** Optional measured height calibrates image scale. Animals can optionally enter actual torso length and chest circumference instead of image geometry. Guided anatomical marking is available for supported non-poultry animals.
 - **Poultry:** The Pascal VOC generic bird silhouette is used for chicken photos; torso dimensions are approximated with geometry, not a chicken-trained weight regression model.
 
 ## Vision and privacy
 
-TensorFlow.js and DeepLab v3 (Pascal VOC; ADE20K general animal for pigs) run in the browser. The app downloads model assets, but does not upload or store subject images. Camera access requires HTTPS and permission. The app is static and published via GitHub Pages.
+TensorFlow.js, DeepLab v3 (Pascal VOC; ADE20K general animal for pigs), and optional MobileNet dog-breed classification run in the browser. The app downloads model assets, but does not upload or store subject images. Camera access requires HTTPS and permission. The app is static and published via GitHub Pages.
 
 ## Validation limits
 
