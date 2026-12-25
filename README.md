@@ -6,7 +6,7 @@ Experimental browser-only body-weight estimation for consenting adults, cattle, 
 
 ## How to use
 
-**Camera scan**: Select the subject and model, enter a known or approximate standing height, and capture distinct full-body front and side views of a standing subject. Back is optional. Tap Estimate weight. If a photo is cropped, duplicated, or scale is missing, the app will request the missing input instead of giving a generic weight range. The camera model is an experimental silhouette-derived geometry estimator; no direct weight-trained neural network is deployed.
+**Camera scan**: Select the subject and model, enter a known or approximate standing height, and capture distinct full-body front and side views of a standing subject. Back is optional. Tap Estimate weight. If a photo is cropped, duplicated, or scale is missing, the app will request the missing input instead of giving a generic weight range. The human camera model now uses a compact weight-trained BodyM silhouette regression, fitted on 1,400 subjects and tested on 387 separate subjects. Animal camera geometry remains experimental; no direct weight-trained animal neural network is deployed.
 
 **Measurement models**: Select a compatible model and enter the required physical measurements. No photos are needed. A model fitted on a specific breed or population should only be selected for that population.
 
@@ -26,14 +26,18 @@ Cattle and buffalo can select their applicable regression in Camera scan as well
 
 TensorFlow.js DeepLab v3 (Pascal VOC, ADE20K general animal for pigs) detects silhouettes in the browser. The app downloads model assets, but does not upload photos. Camera access requires HTTPS and permission. The site is static and runs on GitHub Pages without a backend.
 
-## Directly trained camera models evaluated
+## Human camera model — trained December 25, 2026
+
+The previous human volume formula significantly overestimated weight. The new default, **BodyM trained Huber regression**, uses 30 height-scaled silhouette features and real scale labels. The model is for noncommercial research (CC BY-NC 4.0); no user images leave the browser. See [training and validation](training/bodym/README.md) and [model artifact](models/human-bodym.json). Test A: 3.99 kg MAE (87 people); Test B: 4.81 kg MAE (300 people) vs 14.30 kg for the approximate old volume baseline. 91.7% of Test B estimates were within 10 kg. These are dataset silhouette metrics, not end-to-end phone-camera validation. No claim of individual accuracy is made.
+
+## Other directly trained camera models evaluated
 
 - [HeightWeightFinder](https://github.com/canaltinigne/HeightWeightFinder) has downloadable PyTorch research checkpoints around 2 GB each; incompatible with the current lightweight static browser setup without conversion and validation.
 - [Celeb-FBI weight](https://huggingface.co/arkodeep/celeb-fbi-weight) is a research prototype trained on celebrity photos; its card warns against individual assessment and documents bias. Not integrated.
-- [BodyM](https://registry.opendata.aws/bodym/) contains paired silhouettes, actual weight and height; a potential noncommercial research training dataset (CC BY-NC 4.0).
+- [BodyM](https://registry.opendata.aws/bodym/) contains paired silhouettes, actual weight and height; the released human regression is trained on a deterministic subset of this noncommercial research dataset.
 - [Beef cattle dual RGB views](https://github.com/ziruoli425-svg/Beef-Cattle-Body-Weight-Estimation-based-on-Dual-View-RGB-Images) uses fixed-channel top and side views; no verified deployable checkpoint matching this capture pipeline.
 - [Chicken weight estimation](https://github.com/chingkhei-th/chicken-weight-estimation) requires trained segmentation and a chicken area/weight CSV; not an out-of-the-box smartphone weight regressor.
 
 ## Tests and validation
 
-Run `node tests/weight-models.cjs` from repository root. Tests simulate DOM and camera masks, verify published model arithmetic, and confirm single/duplicate-photo and missing-scale cases cannot return an invented prediction. No physical-camera/scale accuracy is established. Validate against representative real scale measurements before any pilot. Do not use the output for clinical care, dosing, diet, veterinary treatment, or trading.
+Run `node tests/weight-models.cjs` from repository root. Tests simulate DOM and camera masks, verify published model arithmetic and trained model inference, and confirm single/duplicate-photo, incorrect orientations and missing-scale cases cannot return an invented prediction. No physical-camera/scale accuracy is established. Validate against representative real scale measurements before any pilot. Do not use the output for clinical care, dosing, diet, veterinary treatment, or trading.
