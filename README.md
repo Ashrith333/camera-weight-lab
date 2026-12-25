@@ -2,18 +2,38 @@
 
 [Open the live scanner](https://ashrith333.github.io/camera-weight-lab/)
 
-Experimental browser-only body-weight estimation for consenting adults, cattle, buffalo, pigs, sheep, goats, horses, dogs and chickens (hens/broilers).
+Experimental browser-only body-weight estimation for consenting adults, cattle, buffalo, pigs, sheep, goats, horses, dogs, and chickens.
 
-## Modes
+## How to use
 
-- **Quick guess:** Take or upload one photo. Two distinct complete views can support rough silhouette geometry with an assumed height. If the pose is seated, the subject is cropped, or a second view is unavailable, a clearly labelled category or breed reference range is shown instead; this is not an individual weight prediction. For dogs, optional MobileNet breed suggestions and a small set of selectable breeds can use published adult breed standards.
-- **Detailed estimate:** Optional measured height calibrates image scale. Animals can optionally enter actual torso length and chest circumference instead of image geometry. Guided anatomical marking is available for supported non-poultry animals.
-- **Poultry:** The Pascal VOC generic bird silhouette is used for chicken photos; torso dimensions are approximated with geometry, not a chicken-trained weight regression model.
+**Camera scan**: Select the subject and model, enter a known or approximate standing height, and capture distinct full-body front and side views of a standing subject. Back is optional. Tap Estimate weight. If a photo is cropped, duplicated, or scale is missing, the app will request the missing input instead of giving a generic weight range. The camera model is an experimental silhouette-derived geometry estimator; no direct weight-trained neural network is deployed.
+
+**Measurement models**: Select a compatible model and enter the required physical measurements. No photos are needed. A model fitted on a specific breed or population should only be selected for that population.
+
+| Subject | Available weight model | Inputs |
+|---|---|---|
+| Adult human | [Lorenz et al. regression](https://scispace.com/pdf/anthropometric-approximation-of-body-weight-in-unresponsive-4lai0cvsvl.pdf) | Height, waist, hip, study sex; checks validated ranges |
+| Cattle | [Sahiwal regression](https://www.bioinfopublication.org/include/download.php?id=BIA0003276) | Girth and length; adult female Sahiwal cows |
+| Cattle | [Karan Fries regression](https://arccarticles.s3.amazonaws.com/webArticle/articles/ijar1422009.pdf) | Heart girth; adult Karan Fries cows |
+| Buffalo | [Murrah regression](https://arccarticles.s3.amazonaws.com/webArticle/articles/ijar1422009.pdf) | Heart girth; adult Murrah buffalo |
+| Chicken | [Cobb broiler regression](https://wjbphs.com/sites/default/files/fulltext_pdf/WJBPHS-2020-0087.pdf) | Standing back height or shank circumference; 0–8 week Cobb broilers, Ghana study |
+| Cattle, pigs | Standard girth/length equation | Measured heart girth and length |
+| Dogs, hens, other animals | Experimental volume proxy | Measured girth and length |
+
+Cattle and buffalo can select their applicable regression in Camera scan as well, but the image-derived input dimensions have **not** been validated against measurements. The studies' R² values describe the published fitted regressions and are not accuracy guarantees or camera-model metrics.
 
 ## Vision and privacy
 
-TensorFlow.js, DeepLab v3 (Pascal VOC; ADE20K general animal for pigs), and optional MobileNet dog-breed classification run in the browser. The app downloads model assets, but does not upload or store subject images. Camera access requires HTTPS and permission. The app is static and published via GitHub Pages.
+TensorFlow.js DeepLab v3 (Pascal VOC, ADE20K general animal for pigs) detects silhouettes in the browser. The app downloads model assets, but does not upload photos. Camera access requires HTTPS and permission. The site is static and runs on GitHub Pages without a backend.
 
-## Validation limits
+## Directly trained camera models evaluated
 
-The models estimate silhouettes, not weight directly. Image perspective, clothing, pose, feathers, breed, subject shape and unknown scale can cause substantial error. Known height improves physical calibration but does not guarantee accuracy. Animal tape equations and image geometry must be validated against actual scale measurements on representative subjects. Do not use the estimates for treatment, drug dosing, diagnosis, dietary decisions or commercial weighing.
+- [HeightWeightFinder](https://github.com/canaltinigne/HeightWeightFinder) has downloadable PyTorch research checkpoints around 2 GB each; incompatible with the current lightweight static browser setup without conversion and validation.
+- [Celeb-FBI weight](https://huggingface.co/arkodeep/celeb-fbi-weight) is a research prototype trained on celebrity photos; its card warns against individual assessment and documents bias. Not integrated.
+- [BodyM](https://registry.opendata.aws/bodym/) contains paired silhouettes, actual weight and height; a potential noncommercial research training dataset (CC BY-NC 4.0).
+- [Beef cattle dual RGB views](https://github.com/ziruoli425-svg/Beef-Cattle-Body-Weight-Estimation-based-on-Dual-View-RGB-Images) uses fixed-channel top and side views; no verified deployable checkpoint matching this capture pipeline.
+- [Chicken weight estimation](https://github.com/chingkhei-th/chicken-weight-estimation) requires trained segmentation and a chicken area/weight CSV; not an out-of-the-box smartphone weight regressor.
+
+## Tests and validation
+
+Run `node tests/weight-models.cjs` from repository root. Tests simulate DOM and camera masks, verify published model arithmetic, and confirm single/duplicate-photo and missing-scale cases cannot return an invented prediction. No physical-camera/scale accuracy is established. Validate against representative real scale measurements before any pilot. Do not use the output for clinical care, dosing, diet, veterinary treatment, or trading.
