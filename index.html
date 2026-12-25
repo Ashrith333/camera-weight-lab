@@ -12,47 +12,53 @@
    .capture .tag{white-space:nowrap}.capture .tag.retake{background:#fff0df;color:#8a4409}.guide{margin:8px 0 0;padding:10px;background:#e4f4ef;border-radius:9px;color:#125f52;font-weight:650;font-size:14px}.guide small{display:block;font-weight:400;font-size:13px;color:#416c65}.preview.marking canvas{cursor:crosshair}.outlineBtn{font-size:13px!important}#animalOptions .help{margin:5px 0 9px}#goToPhotos{min-height:39px;font-size:14px;padding:7px;margin-top:8px}  .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}.mode-choice{text-align:left;padding:12px;min-height:64px;display:flex;flex-direction:column;gap:2px}.mode-choice strong{font-size:15px}.mode-choice small{font-weight:450;font-size:12px;color:var(--muted);line-height:1.3}.subject-settings{grid-template-columns:1fr}.mode-note{margin-top:10px;font-size:13px}.basis{display:inline-block;background:#27534a;padding:5px 10px;border-radius:10px;margin:2px 0;font-size:14px;font-weight:650}.guess-range{background:#27534a;border-radius:12px;padding:12px 14px;margin:12px 0;color:#fff;font-size:15px}.guess-range strong{font-size:20px;display:block}.mode-choice:focus-visible{outline:2px solid var(--accent);outline-offset:2px}  .number strong{overflow-wrap:anywhere}#breedSettings{grid-template-columns:1fr} </style>
 </head>
 <body>
-<header><div class="wrap nav"><div class="brand"><div class="brandicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4m-10 0H3v-4M4 12h16"/><circle cx="12" cy="12" r="4"/></svg></div>Weight Lens</div><span class="chip">On-device AI</span></div></header>
+<header><div class="wrap nav"><div class="brand"><div class="brandicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4m-10 0H3v-4M4 12h16"/><circle cx="12" cy="12" r="4"/></svg></div>Weight Lens</div><span class="chip">Private · on-device</span></div></header>
 <main class="wrap">
-<div class="intro"><h1>Estimate weight with a camera.</h1><p>Take one photo for a quick guess, or use front and side photos and optional measurements for a calibrated estimate.</p></div>
+<div class="intro"><h1>Estimate weight with a camera.</h1><p>Choose a subject, then estimate weight with photos and a known size, or use a published measurement model.</p></div>
 <section class="panel"><h2>Choose your subject</h2><div class="types">
 <button class="type selected" data-kind="human" aria-pressed="true"><span>🧍</span><strong>Human</strong><small>Consenting adults</small></button>
 <button class="type" data-kind="livestock" aria-pressed="false"><span>🐄</span><strong>Livestock</strong><small>Cattle, hens, pigs & more</small></button>
-<button class="type" data-kind="dog" aria-pressed="false"><span>🐕</span><strong>Dog</strong><small>Standing side view</small></button>
+<button class="type" data-kind="dog" aria-pressed="false"><span>🐕</span><strong>Dog</strong><small>Standing front &amp; side</small></button>
 </div>
-<div class="mode-switch" role="group" aria-label="Estimate mode"><button id="quickMode" class="mode-choice selected" aria-pressed="true"><strong>Quick guess</strong><small>One photo · no measurements</small></button><button id="detailedMode" class="mode-choice" aria-pressed="false"><strong>Detailed estimate</strong><small>Add known dimensions</small></button></div>
+<div class="mode-switch" role="group" aria-label="Estimate mode"><button id="quickMode" class="mode-choice selected" aria-pressed="true"><strong>Camera scan</strong><small>Front + side · one size input</small></button><button id="detailedMode" class="mode-choice" aria-pressed="false"><strong>Measurement models</strong><small>Use actual body dimensions</small></button></div>
 <div class="settings subject-settings" id="subjectSettings" hidden><div class="field" id="speciesWrap" hidden><label for="species">Species</label><select id="species"><option value="cattle">Cattle / cow</option><option value="chicken">Chicken / hen / broiler</option><option value="buffalo">Buffalo</option><option value="pig">Pig</option><option value="sheep">Sheep</option><option value="goat">Goat</option><option value="horse">Horse</option></select></div></div>
-<div class="settings" id="breedSettings" hidden><div class="field"><label for="dogBreed">Dog breed (optional)</label><select id="dogBreed"><option value="auto">Auto-detect breed</option><option value="pug">Pug</option><option value="beagle">Beagle</option><option value="shih tzu">Shih Tzu</option><option value="labrador retriever">Labrador Retriever</option><option value="golden retriever">Golden Retriever</option><option value="german shepherd">German Shepherd</option><option value="other">Other / mixed / unknown</option></select><div class="help">An identified breed can give a rough adult reference range, not a measured weight.</div></div></div><div class="settings" id="detailSettings" hidden><div class="field"><label id="heightLabel" for="height">Measured height (cm) — optional</label><input id="height" type="number" inputmode="decimal" min="1" max="300" step="0.1" placeholder="e.g. 175"><div class="help" id="heightHelp">Enter measured height to set the image scale, or leave blank for a rough guess.</div></div><div class="field" id="tapeSettings" hidden><div class="field"><label for="tapeLength">Measured torso length (cm) — optional</label><input id="tapeLength" type="number" inputmode="decimal" min="1" max="400" step="0.1" placeholder="From shoulder to rump"></div><div class="field"><label for="tapeGirth">Measured chest circumference (cm) — optional</label><input id="tapeGirth" type="number" inputmode="decimal" min="1" max="450" step="0.1" placeholder="Around chest"></div><div class="help">Enter both tape measurements to use a physical-measurement estimate instead of image geometry.</div></div></div>
-<div id="modeNote" class="help mode-note">One photo is enough for a rough reference guess. Two distinct, full-body views can support image geometry.</div>
+<div class="settings subject-settings"><div class="field"><label for="modelChoice">Weight model</label><select id="modelChoice"></select><div class="help" id="modelDescription"></div><a id="modelSource" class="help" hidden target="_blank" rel="noreferrer">Read the study</a></div></div>
+<div class="settings" id="detailSettings"><div class="field" id="heightWrap"><label id="heightLabel" for="height">Standing height (cm)</label><input id="height" type="number" inputmode="decimal" min="1" max="300" step="0.1" placeholder="e.g. 175"><div class="help" id="heightHelp"></div><label for="heightSource" id="heightSourceLabel">Height is</label><select id="heightSource"><option value="measured">Measured / known</option><option value="approx">My rough estimate</option></select></div>
+<div class="field" id="tapeLengthWrap" hidden><label for="tapeLength">Body length (cm)</label><input id="tapeLength" type="number" inputmode="decimal" min="1" max="400" step="0.1" placeholder="Shoulder to rump"></div>
+<div class="field" id="tapeGirthWrap" hidden><label for="tapeGirth" id="tapeGirthLabel">Heart girth (cm)</label><input id="tapeGirth" type="number" inputmode="decimal" min="1" max="450" step="0.1" placeholder="Around the chest"></div>
+<div class="field" id="humanSexWrap" hidden><label for="humanSex">Sex used by the study</label><select id="humanSex"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+<div class="field" id="waistWrap" hidden><label for="waist">Measured waist circumference (cm)</label><input id="waist" type="number" inputmode="decimal" step=".1" min="1" max="300" placeholder="At the waist"></div>
+<div class="field" id="hipWrap" hidden><label for="hip">Measured hip circumference (cm)</label><input id="hip" type="number" inputmode="decimal" step=".1" min="1" max="300" placeholder="Around the widest part"></div></div>
+<div id="modeNote" class="help mode-note"></div>
+<div id="measurementActions" hidden><button class="primary review-action" id="measurementEstimate" disabled>Estimate weight</button><p id="measurementMsg" class="status" role="status"></p></div>
 <div class="notice" id="instructions">For a consenting adult, wear ordinary close-fitting clothes, stand upright with feet visible and arms close to the body. Take front and side photos; optionally capture the back.</div></section>
 
 <section class="panel" id="scanner">
 <div class="scanner-head"><h2>Live camera</h2><span id="liveBadge" class="chip">Camera off</span></div>
 <div id="camera" class="camera"><video id="video" autoplay playsinline muted></video><div class="empty"><svg viewBox="0 0 64 64" stroke="currentColor" stroke-width="2" fill="none"><rect x="7" y="16" width="50" height="34" rx="7"/><path d="M21 16l5-7h12l5 7"/><circle cx="32" cy="33" r="10"/></svg>Start camera to take photos. No upload needed.</div></div>
 <div class="capture-strip" aria-label="Capture views">
-<button class="shot-button" id="frontCapture" disabled><strong id="frontCaptureLabel">Photo</strong><small id="frontCaptureStatus">Capture</small></button>
-<button class="shot-button" id="sideCapture" disabled><strong>Side</strong><small id="sideCaptureStatus">Optional</small></button>
+<button class="shot-button" id="frontCapture" disabled><strong id="frontCaptureLabel">Front</strong><small id="frontCaptureStatus">Capture</small></button>
+<button class="shot-button" id="sideCapture" disabled><strong>Side</strong><small id="sideCaptureStatus">Capture</small></button>
 <button class="shot-button" id="backCapture" disabled><strong>Back</strong><small id="backCaptureStatus">Optional</small></button>
 </div>
 <div class="camera-toolbar"><button class="primary" id="openCamera">Start camera</button><button id="flipCamera" disabled>Flip camera</button><button id="stopCamera" disabled>Stop</button></div>
 <div id="cameraMsg" class="status camera-message" role="status" aria-live="polite"></div>
-<div class="capture-meta"><span id="captureProgress" aria-live="polite">0 photos captured</span><span id="modeCaptureHint">One photo is enough</span></div>
+<div class="capture-meta"><span id="captureProgress" aria-live="polite">0 photos captured</span><span id="modeCaptureHint">Front + side required</span></div>
 <div class="camera-actions"><button class="primary" id="estimate" disabled>Estimate weight</button><button id="reset">Reset</button></div>
 <div id="estimateMsg" class="status camera-message" role="status" aria-live="polite"></div><button id="goToPhotos" type="button" class="review-action" hidden>Show captured photos</button>
 <p class="privacy">Your photos stay on this device. The first AI scan downloads the model.</p>
 </section>
-<section class="panel"><h2>Captured photos</h2><div id="animalOptions" class="notice" hidden><strong id="animalModeTitle">Automatic animal estimate</strong><p id="animalModeHelp" class="help">No tapping required when the AI can detect both views.</p><button id="toggleManual" type="button">Use guided manual measurements instead</button></div><div class="grid capture-grid" id="captures"></div><div class="notice" id="scanHelp">Keep one person fully in frame. Back is optional and can supplement front width.</div><div class="model-state status"><span id="modelDot" class="dot"></span><span id="modelMsg" aria-live="polite">AI model downloads on the first scan.</span></div><button class="primary review-action" id="reviewEstimate" disabled>Estimate weight</button><div id="reviewMsg" class="status camera-message" aria-live="polite"></div></section>
+<section class="panel" id="photosPanel"><h2>Captured photos</h2><div id="animalOptions" class="notice" hidden><strong id="animalModeTitle">Automatic animal estimate</strong><p id="animalModeHelp" class="help">No tapping required when the AI can detect both views.</p><button id="toggleManual" type="button">Use guided manual measurements instead</button></div><div class="grid capture-grid" id="captures"></div><div class="notice" id="scanHelp">Keep one person fully in frame. Back is optional and can supplement front width.</div><div class="model-state status"><span id="modelDot" class="dot"></span><span id="modelMsg" aria-live="polite">AI model downloads on the first scan.</span></div><button class="primary review-action" id="reviewEstimate" disabled>Estimate weight</button><div id="reviewMsg" class="status camera-message" aria-live="polite"></div></section>
 <section id="result" class="panel result" hidden aria-live="polite"><h2 id="resultTitle">Experimental estimate</h2><p id="resultBasis" class="basis"></p><div class="number"><strong id="kg">—</strong> <span id="resultUnit">kg</span></div><div id="guessRange" class="guess-range" hidden></div><p id="method"></p><div class="metrics" id="metrics"></div><p id="resultWarning">Not validated against actual scale readings. Do not use for clinical care, dosing, diet, trading or animal treatment.</p><div class="field actual" id="actualWrap"><label for="actual">Optional: actual scale weight (kg)</label><input id="actual" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="Enter to compare"></div><p id="errorMsg"></p><button id="again">New scan</button></section>
-<p class="fine">Open-source vision: <a href="https://github.com/tensorflow/tfjs-models/tree/master/deeplab" target="_blank" rel="noreferrer">TensorFlow.js DeepLab v3 (Pascal VOC / ADE20K)</a>. Animal measurements: <a href="https://extension.oregonstate.edu/sites/default/files/documents/51006/weightcalculator.pdf" target="_blank" rel="noreferrer">Oregon State Extension weight formulas</a>. Human and animal geometry models are experimental. Automatic animal mode estimates approximate dimensions from silhouettes; it is not an anatomical landmark model. Poultry uses the generic bird silhouette and an unvalidated volume proxy, not a trained poultry weight model. Without measured dimensions, the quick guess uses illustrative assumed-size scenarios. MobileNet optionally suggests selected dog breeds. Reference-only guesses are not individualized estimates. No clinical or commercial accuracy has been established.</p>
+<p class="fine">Vision: <a href="https://github.com/tensorflow/tfjs-models/tree/master/deeplab" target="_blank" rel="noreferrer">TensorFlow.js DeepLab v3</a> detects silhouettes, not weight. Camera-derived body dimensions and volume are experimental. Published regression options use measured dimensions from specific study populations; applying their coefficients to image-derived dimensions has not been validated. <a href="https://extension.oregonstate.edu/sites/default/files/documents/51006/weightcalculator.pdf" target="_blank" rel="noreferrer">Livestock tape equations</a>. This is a research prototype, not a scale. No photos are uploaded.</p>
 </main>
 <footer class="footer"><div class="wrap fine">Weight Lens · Research prototype · Browser only</div></footer>
 <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/deeplab@0.2.2/dist/deeplab.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-let kind='human', stream=null, facing='environment', modelPromises={}, breedModelPromise=null, busy=false, cameraStarting=false, inferenceQueue=Promise.resolve(), lastWeight=null, manualMode=false, estimateMode='quick';
+let kind='human', stream=null, facing='environment', modelPromises={}, busy=false, cameraStarting=false, inferenceQueue=Promise.resolve(), lastWeight=null, manualMode=false, estimateMode='quick';
 const views=['front','side','back'];
 const state={front:null,side:null,back:null};
 const human=()=>kind==='human';
@@ -60,10 +66,56 @@ const species=()=>kind==='dog'?'dog':$('species').value;
 const autoAnimal=()=>!human()&&!manualMode;
 const needsAI=()=>human()||autoAnimal();
 const classes={cattle:['cow'],buffalo:['cow'],pig:['animal'],sheep:['sheep'],goat:['sheep'],horse:['horse'],dog:['dog'],chicken:['bird']};
-const breedRefs={'pug':[14,18,'Pug','https://www.akc.org/dog-breeds/pug/'],'beagle':[20,30,'Beagle (13–15 in)','https://www.akc.org/dog-breeds/beagle/'],'shih tzu':[9,16,'Shih Tzu','https://www.akc.org/dog-breeds/shih-tzu/'],'labrador retriever':[55,80,'Labrador Retriever','https://www.akc.org/dog-breeds/labrador-retriever/'],'golden retriever':[55,75,'Golden Retriever','https://www.akc.org/dog-breeds/golden-retriever/'],'german shepherd':[50,90,'German Shepherd','https://www.akc.org/dog-breeds/german-shepherd-dog/']};
-// These are deliberately broad illustrative adult size scenarios, not trained or population-derived prediction intervals.
-const adultExamples={human:[45,120],cattle:[200,800],buffalo:[250,900],pig:[25,250],sheep:[20,100],goat:[15,90],horse:[200,900],dog:[2,70],chicken:[.8,4]};
-const sizeScenarios={human:[150,170,190],cattle:[90,130,170],buffalo:[95,135,175],pig:[35,65,100],sheep:[45,70,100],goat:[40,65,95],horse:[90,150,180],dog:[20,45,75],chicken:[20,35,50]};
+
+const activeModel=()=>$('modelChoice').value||'geometry';
+const photoMode=()=>estimateMode==='quick';
+const spNow=()=>human()?'human':species();
+const researchModels={
+ sahiwal:{name:'Sahiwal — heart girth + length',description:'Published adult female Sahiwal cattle regression (study R² 0.68). Use only for this population.',source:'https://www.bioinfopublication.org/include/download.php?id=BIA0003276',fields:['tapeLength','tapeGirth'],fit:({length,girth})=>-418.57+2.107*length+2.788*girth},
+ karan:{name:'Karan Fries — heart girth',description:'Published adult Karan Fries cow regression (study R² 0.62). Use only for this population.',source:'https://arccarticles.s3.amazonaws.com/webArticle/articles/ijar1422009.pdf',fields:['tapeGirth'],fit:({girth})=>-475.46+5.03*girth},
+ murrah:{name:'Murrah buffalo — heart girth',description:'Published adult Murrah buffalo regression (study R² 0.52). Use only for this population.',source:'https://arccarticles.s3.amazonaws.com/webArticle/articles/ijar1422009.pdf',fields:['tapeGirth'],fit:({girth})=>-443.56+4.82*girth},
+ cobbHeight:{name:'Cobb broiler — back height',description:'Published Cobb broiler regression, fitted on birds up to 8 weeks old (study R² 0.72). Height is ground to back, NOT top of head.',source:'https://wjbphs.com/sites/default/files/fulltext_pdf/WJBPHS-2020-0087.pdf',fields:['height'],fit:({height})=>(-187.47+62.151*height)/1000},
+ cobbShank:{name:'Cobb broiler — shank circumference',description:'Published Cobb broiler regression, fitted on birds up to 8 weeks old (study R² 0.75). Measure circumference of the lower leg shank; not chest.',source:'https://wjbphs.com/sites/default/files/fulltext_pdf/WJBPHS-2020-0087.pdf',fields:['tapeGirth'],fit:({girth})=>(-132.1+395.07*girth)/1000},
+ lorenz:{name:'Lorenz — height, waist & hip',description:'Published adult anthropometric regression. Requires measured inputs within the study ranges; not for medical use.',source:'https://scispace.com/pdf/anthropometric-approximation-of-body-weight-in-unresponsive-4lai0cvsvl.pdf',fields:['height','humanSex','waist','hip'],fit:({height,waist,hip,sex})=>sex==='male'?-137.432+.60035*height+.785*waist+.392*hip:-110.924+.4053*height+.325*waist+.836*hip}
+};
+const geometryInfo={name:'DeepLab + body geometry (experimental)',description:'AI detects the body in two photos; height sets physical scale. This is not a directly trained weight model.'};
+function modelList(){
+ const sp=spNow();
+ if(photoMode())return ['geometry',...(sp==='cattle'?['sahiwal','karan']:sp==='buffalo'?['murrah']:[])];
+ if(sp==='human')return ['lorenz'];
+ if(sp==='cattle')return ['tape','sahiwal','karan'];
+ if(sp==='buffalo')return ['murrah','tape'];
+ if(sp==='chicken')return ['cobbHeight','cobbShank','tape'];
+ return ['tape'];
+}
+function resetModel(){
+ const opts=modelList();$('modelChoice').replaceChildren(...opts.map(key=>{const o=document.createElement('option');o.value=key;o.textContent=key==='geometry'?geometryInfo.name:key==='tape'?(spNow()==='cattle'||spNow()==='pig'?'Standard girth × length equation':'Girth + length volume proxy (experimental)'):researchModels[key].name+(photoMode()?' · camera-derived girth':'');return o}));
+ $('modelChoice').value=opts[0];
+}
+function requiredFields(){return photoMode()?['height']:activeModel()==='tape'?['tapeLength','tapeGirth']:researchModels[activeModel()]?.fields||[]}
+function validNumber(id,min,max){const raw=$(id).value.trim(),n=Number(raw);return raw!==''&&Number.isFinite(n)&&n>=min&&n<=max}
+const limits={height:[1,300],tapeLength:[1,400],tapeGirth:[.1,450],waist:[1,300],hip:[1,300]};
+function inputsReady(){return requiredFields().every(id=>id==='humanSex'?['male','female'].includes($(id).value):validNumber(id,...limits[id]))}
+function inputData(){return {height:Number($('height').value),length:Number($('tapeLength').value),girth:Number($('tapeGirth').value),waist:Number($('waist').value),hip:Number($('hip').value),sex:$('humanSex').value}}
+function isPhotoReady(){return ['front','side'].every(v=>state[v]&&(needsAI()?(!state[v].pending&&state[v].mask&&state[v].fullFrame!==false):state[v].points.length===markSteps[v].length))}
+function modelForm(){
+ const sp=spNow(),key=activeModel(),fields=requiredFields(),photo=photoMode(),m=researchModels[key];
+ for(const [name,id] of [['height','heightWrap'],['tapeLength','tapeLengthWrap'],['tapeGirth','tapeGirthWrap'],['humanSex','humanSexWrap'],['waist','waistWrap'],['hip','hipWrap']])$(id).hidden=!fields.includes(name);
+ $('heightSource').hidden=$('heightSourceLabel').hidden=!photo;
+ $('heightLabel').textContent=key==='cobbHeight'&&!photo?'Measured height to back (cm)':human()?'Standing height (cm)':sp==='chicken'?'Standing height to top of head (cm)':'Height at shoulder / withers (cm)';
+ $('height').placeholder=human()?'e.g. 175':sp==='chicken'?'e.g. 30':sp==='dog'?'e.g. 35':'e.g. 130';
+ $('heightHelp').textContent=key==='cobbHeight'&&!photo?'Measure ground to the bird’s back when standing naturally.':photo?'A known or approximate height enables a weight estimate. If unknown, switch to a measurement model.':'Use actual measured height.';
+ $('tapeGirthLabel').textContent=key==='cobbShank'?'Shank circumference (cm)':'Measured chest / heart girth (cm)';
+ $('tapeGirth').placeholder=key==='cobbShank'?'Lower leg circumference':'Around chest behind forelegs';
+ $('tapeLength').placeholder=sp==='chicken'?'Body length excluding head and tail':'Shoulder to rump';
+ $('modelDescription').textContent=key==='geometry'?geometryInfo.description:key==='tape'?(sp==='cattle'||sp==='pig'?'Established girth-and-length equation with measured inputs.':'Experimental volume proxy, not a published species-specific regression.'):m.description+(photo?' Photo-derived girth is experimental; study R² does not apply to this camera pipeline.':'');
+ $('modelSource').hidden=!m;if(m)$('modelSource').href=m.source;
+ $('modeNote').textContent=photo?'Take two different standing photos. Back is optional. No manual points by default.':'Enter the requested dimensions and tap Estimate weight. No camera needed.';
+ $('scanner').hidden=$('photosPanel').hidden=!photo;
+ $('measurementActions').hidden=!photo?false:true;
+ $('instructions').hidden=!photo;
+}
+function modelChanged(){manualMode=false;modelForm();updateMode();for(const v of views)if(state[v])renderView(v);invalidate()}
 const markSteps={front:['Top of withers (shoulder ridge)','Ground directly below withers','Left chest edge at heart girth','Right chest edge at same height'],side:['Top of withers','Ground directly below withers','Point of shoulder','Point of rump (pin bone)','Back directly behind foreleg','Bottom of chest directly behind foreleg']};
 function copyCanvas(c){const x=document.createElement('canvas');x.width=c.width;x.height=c.height;x.getContext('2d').drawImage(c,0,0);return x}
 function resizeSource(source,w,h){const c=document.createElement('canvas'),s=Math.min(1,1000/Math.max(w,h));c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));c.getContext('2d').drawImage(source,0,0,c.width,c.height);return c}
@@ -79,63 +131,65 @@ function refresh(){
     const frame=state[v],button=$(v+'Capture'),status=$(v+'CaptureStatus');
     button.disabled=!stream||busy||!$('video').videoWidth;
     button.classList.toggle('done',!!frame);
-    button.classList.toggle('problem',!!frame&&!frame.pending&&needsAI()&&!frame.mask&&v!=='back');
-    status.textContent=frame?(frame.pending?'Captured · AI…':needsAI()&&!frame.mask&&v!=='back'?'Retake needed':'✓ Retake'):(v==='back'||(v==='side'&&estimateMode==='quick')?'Optional':'Capture');
+    const bad=!!frame&&!frame.pending&&needsAI()&&(!frame.mask||frame.fullFrame===false)&&v!=='back';
+    button.classList.toggle('problem',bad);
+    status.textContent=frame?(frame.pending?'AI…':bad?'Retake needed':'✓ Retake'):(v==='back'?'Optional':'Capture');
     button.setAttribute('aria-label',(frame?'Retake ':'Capture ')+v+' view'+(v==='back'?' (optional)':''));
     $(v+'Upload').disabled=busy;$(v+'Undo').disabled=busy;
   }
-  const captured=views.filter(v=>state[v]).length;
-  $('captureProgress').textContent=estimateMode==='quick'?captured+' photo'+(captured===1?'':'s')+' captured':captured+' of 3 views captured';
-  $('frontCaptureLabel').textContent=estimateMode==='quick'?'Photo':'Front';$('modeCaptureHint').textContent=estimateMode==='quick'?'One photo is enough':'Front + side required';
-  const direct=tapeValues();
-  const detected=views.some(v=>state[v]?.mask&&!state[v].pending);
-  const ready=!!direct||(estimateMode==='quick'?detected:['front','side'].every(v=>state[v]&&(needsAI()?(!state[v].pending&&state[v].mask&&state[v].fullFrame!==false):state[v].points.length===markSteps[v].length)));
-  const backPending=estimateMode==='detailed'&&human()&&state.back?.pending;
-  const estimating=busy||!ready||!validHeight()||!validTape()||(!direct&&!!backPending);
+  const captured=views.filter(v=>state[v]).length,photo=photoMode(),ready=photo?isPhotoReady():inputsReady();
+  $('captureProgress').textContent=captured+' of 3 views captured';
+  $('frontCaptureLabel').textContent='Front';$('modeCaptureHint').textContent='Front + side required';
+  const estimating=busy||!ready||(photo&&human()&&state.back?.pending);
   for(const id of ['estimate','reviewEstimate']) $(id).disabled=estimating;
+  $('measurementEstimate').disabled=busy||!inputsReady();
   $('openCamera').disabled=!!stream||cameraStarting||busy;
   $('openCamera').textContent=stream?'Camera on':cameraStarting?'Starting…':'Start camera';
   $('flipCamera').disabled=!stream||cameraStarting||busy;
   $('stopCamera').disabled=!stream;
   $('liveBadge').textContent=stream?'Live preview':'Camera off';
   $('reset').disabled=busy;
-  document.querySelectorAll('[data-kind]').forEach(b=>b.disabled=busy);$('species').disabled=busy;for(const id of ['quickMode','detailedMode','dogBreed','height','tapeLength','tapeGirth','toggleManual'])$(id).disabled=busy;
+  document.querySelectorAll('[data-kind]').forEach(b=>b.disabled=busy);
+  for(const id of ['species','quickMode','detailedMode','modelChoice','height','heightSource','tapeLength','tapeGirth','humanSex','waist','hip','toggleManual'])$(id).disabled=busy;
   let msg='';
-  if(!validHeight())msg='Enter a valid measured height, or leave it blank.';
-  else if(!validTape())msg='Enter both valid tape measurements, or clear both fields.';
-  else if(direct)msg='Tape measurements ready. Tap Estimate weight; photos are optional for this method.';
-  else if(captured>0&&estimateMode==='quick'){
-    msg=detected?'Ready! Tap Estimate weight. No more photos needed.':views.some(v=>state[v]?.pending)?'Checking your photo…':'No subject detected. Try a clearer photo or upload another.';
-  }
+  if(!photo)msg=inputsReady()?'Ready. Tap Estimate weight.':'Enter the measurements above to estimate.';
   else if(captured>0){
     if(!state.front||!state.side)msg='Capture the '+(!state.front?'front':'side')+' view. Back is optional.';
-    else if(needsAI()&&['front','side',...(human()?['back']:[])].some(v=>state[v]?.pending))msg='Analyzing your photos. No action needed yet.';
-    else if(needsAI()&&(!state.front.mask||!state.side.mask||state.front.fullFrame===false||state.side.fullFrame===false)){const bad=['front','side'].filter(v=>!state[v].mask||state[v].fullFrame===false).map(v=>v[0].toUpperCase()+v.slice(1)).join(' and ');msg=bad+' photo: full body not detected. Retake it'+(human()?'.':' or switch to Detailed estimate for tape measurements.');}
-    else if(!human()&&manualMode&&!ready)msg='Tap the clearly labelled next point on each photo below, or choose automatic estimation.';
-    else msg='Ready! Tap Estimate weight. No additional marking needed.';
+    else if(needsAI()&&['front','side',...(human()?['back']:[])].some(v=>state[v]?.pending))msg='Analyzing your photos…';
+    else if(needsAI()&&(!state.front.mask||!state.side.mask||state.front.fullFrame===false||state.side.fullFrame===false)){const bad=['front','side'].filter(v=>!state[v].mask||state[v].fullFrame===false).map(v=>v[0].toUpperCase()+v.slice(1)).join(' and ');msg=bad+' photo: stand back so the entire subject, including feet, is visible.';}
+    else if(!human()&&manualMode&&!ready)msg='Tap the next point shown below, or choose automatic estimation.';
+    else if(!inputsReady())msg='Photos ready. Enter the known or approximate height above to set image scale.';
+    else msg='Ready! Tap Estimate weight.';
   }
   if(!$('result').hidden)msg='Estimate calculated.';
-  $('goToPhotos').hidden=!(captured>0&&(!ready||manualMode));$('goToPhotos').textContent=!human()&&manualMode?'Open guided measurements':'See captured photos';
-  setMessage('estimateMsg',msg);setMessage('reviewMsg',msg);
+  $('goToPhotos').hidden=!(captured>0&&(!ready||manualMode));$('goToPhotos').textContent=manualMode?'Open guided measurements':'See captured photos';
+  for(const id of ['estimateMsg','reviewMsg','measurementMsg'])setMessage(id,msg);
 }
-function measuredHeight(){const n=Number($('height').value);return estimateMode==='detailed'&&$('height').value.trim()!==''&&Number.isFinite(n)&&n>0?n:null}
-function validHeight(){if(estimateMode==='quick'||$('height').value.trim()==='')return true;const n=Number($('height').value);return Number.isFinite(n)&&n>= (human()?100:1)&&n<=300}
-function tapeValues(){if(human()||estimateMode!=='detailed')return null;const l=Number($('tapeLength').value),g=Number($('tapeGirth').value);return Number.isFinite(l)&&Number.isFinite(g)&&l>=1&&l<=400&&g>=1&&g<=450?{length:l,girth:g}:null}
-function validTape(){return human()||estimateMode!=='detailed'||(!$('tapeLength').value&&!$('tapeGirth').value)||!!tapeValues()}
-function setMode(mode){estimateMode=mode;if(mode==='quick')manualMode=false;for(const [id,val] of [['quickMode','quick'],['detailedMode','detailed']]){const active=val===mode;$(id).classList.toggle('selected',active);$(id).setAttribute('aria-pressed',active)}$('detailSettings').hidden=mode==='quick';$('breedSettings').hidden=kind!=='dog'||mode!=='quick';$('tapeSettings').hidden=human()||mode==='quick';$('modeNote').textContent=mode==='quick'?'One photo is enough for a rough guess. Without a reliable view or known scale, you will see a clearly labelled reference range, not a measured weight.':'Known height fixes image scale; animals can also use actual chest circumference and torso length. All measurements are optional.';updateMode();for(const v of views)if(state[v])renderView(v);invalidate()}
-$('quickMode').onclick=()=>setMode('quick');$('detailedMode').onclick=()=>setMode('detailed');$('tapeLength').oninput=invalidate;$('tapeGirth').oninput=invalidate;$('dogBreed').onchange=invalidate;
+function setMode(mode){if(estimateMode===mode)return;estimateMode=mode;manualMode=false;for(const [id,val] of [['quickMode','quick'],['detailedMode','detailed']]){const active=val===mode;$(id).classList.toggle('selected',active);$(id).setAttribute('aria-pressed',active)}
+ if(!photoMode()&&stream)stopCamera();
+ $('height').value='';$('tapeLength').value='';$('tapeGirth').value='';$('waist').value='';$('hip').value='';$('humanSex').value='';
+ resetModel();modelChanged()
+}
+$('quickMode').onclick=()=>setMode('quick');$('detailedMode').onclick=()=>setMode('detailed');
+for(const id of ['tapeLength','tapeGirth','waist','hip','humanSex','heightSource'])$(id).oninput=invalidate;
+$('modelChoice').onchange=()=>{for(const id of ['height','tapeLength','tapeGirth','waist','hip','humanSex'])$(id).value='';modelChanged()};
 function invalidate(){lastWeight=null;$('result').hidden=true;$('actual').value='';$('errorMsg').textContent='';setMessage('estimateMsg','');refresh()}
 function updateMode(){
-  $('animalOptions').hidden=human()||estimateMode==='quick';
+  $('animalOptions').hidden=human()||!photoMode();
   $('toggleManual').textContent=manualMode?'Try automatic estimation':'Use guided manual measurements instead';
   $('animalModeTitle').textContent=manualMode?'Guided manual measurements':'Automatic animal estimate';
-  $('animalModeHelp').textContent=manualMode?'Tap only the next point shown under each photo. You can undo a point at any time.':'No manual dots or taps. AI-derived dimensions are approximate and have not been validated against scales.';
-  $('toggleManual').hidden=human()||species()==='chicken'||estimateMode==='quick';
+  $('animalModeHelp').textContent=manualMode?'Tap only the next point shown under each photo. You can undo a point at any time.':'No manual points required. AI-derived dimensions are approximate.';
+  $('toggleManual').hidden=human()||species()==='chicken'||!photoMode();
 }
 $('toggleManual').onclick=()=>{manualMode=!manualMode;updateMode();for(const v of views)if(state[v])renderView(v);invalidate()};
 $('goToPhotos').onclick=()=>$('captures').scrollIntoView({behavior:'smooth',block:'start'});
 function clearScans(){state.front=state.side=state.back=null;lastWeight=null;$('result').hidden=true;$('actual').value='';$('errorMsg').textContent='';setMessage('estimateMsg','');buildCards()}
-function config(){manualMode=false;document.querySelectorAll('[data-kind]').forEach(b=>{const selected=b.dataset.kind===kind;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected)});$('speciesWrap').hidden=kind!=='livestock';$('subjectSettings').hidden=kind!=='livestock';$('breedSettings').hidden=kind!=='dog'||estimateMode!=='quick';$('tapeSettings').hidden=human()||estimateMode==='quick';const bird=!human()&&species()==='chicken';$('heightLabel').textContent=human()||bird?'Measured standing height (cm) — optional':'Measured height at shoulder (cm) — optional';$('height').placeholder=human()?'e.g. 175':kind==='dog'?'e.g. 45':bird?'e.g. 35':'e.g. 130';$('heightHelp').textContent=human()?'Use actual standing height for the scale, or leave empty.':bird?'Ground to top of the head when the hen stands naturally. Leave empty if unknown.':'Ground to top of the shoulder ridge (withers). Leave empty if unknown.';$('tapeLength').placeholder=bird?'Body length excluding head and tail':'From shoulder to rump';$('instructions').textContent=human()?'For a consenting adult, wear ordinary close-fitting clothes, stand upright with feet visible and arms close to the body. Take one straight front image and one side image.':'Keep the animal standing naturally on level ground. Take front and side photos, with the entire body visible. Back is optional. Do not restrain an animal just for the scan.';$('scanHelp').textContent=human()?'The AI identifies a person silhouette in each image. Keep one person fully in frame. Back is optional and supplements the front width estimate.':'Automatic mode uses the AI silhouette to approximate dimensions. Guided manual measurements are available if the model cannot detect the animal.';updateMode();clearScans()}
+function config(){manualMode=false;document.querySelectorAll('[data-kind]').forEach(b=>{const selected=b.dataset.kind===kind;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',selected)});$('speciesWrap').hidden=kind!=='livestock';$('subjectSettings').hidden=kind!=='livestock';
+ $('height').value='';$('tapeLength').value='';$('tapeGirth').value='';$('waist').value='';$('hip').value='';$('humanSex').value='';
+ $('instructions').textContent=human()?'For a consenting adult, wear ordinary close-fitting clothes, stand upright with feet visible and arms close to the body. Capture one straight front and one straight side view.':'Keep the animal standing naturally on level ground. Take front and side photos with the whole body visible. Back is optional.';
+ $('scanHelp').textContent=human()?'Keep one person fully in frame. Back is optional.':'The AI estimates dimensions from two silhouettes. You can use guided points if automatic anatomy fails.';
+ resetModel();modelForm();updateMode();clearScans();
+}
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{if(busy||kind===b.dataset.kind)return;kind=b.dataset.kind;$('height').value='';$('tapeLength').value='';$('tapeGirth').value='';config()});$('species').onchange=()=>{$('height').value='';$('tapeLength').value='';$('tapeGirth').value='';config()};$('height').oninput=invalidate;$('reset').onclick=clearScans;$('again').onclick=()=>{clearScans();window.scrollTo({top:0,behavior:'smooth'})};
 async function startCamera(){if(cameraStarting||stream)return;if(!navigator.mediaDevices?.getUserMedia){setMessage('cameraMsg','Camera access needs a secure HTTPS browser. Upload a photo instead.',true);return}cameraStarting=true;refresh();try{setMessage('cameraMsg','Requesting camera access…');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:960}},audio:false});$('video').srcObject=stream;$('camera').classList.add('live');await $('video').play();setMessage('cameraMsg','Tap Front, Side or Back while the subject is in view.');$('scanner').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){stopCamera();setMessage('cameraMsg','Camera unavailable or permission denied. Use Upload photo below or allow camera access in browser settings.',true)}finally{cameraStarting=false;refresh()}}
 function stopCamera(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;$('camera').classList.remove('live');refresh()}
@@ -150,7 +204,7 @@ function scan(v,c){
   if(busy)return;
   invalidate();
   const isHuman=human(),desired=isHuman?['person']:(classes[species()]||[]),base=desired.includes('animal')?'ade20k':'pascal';
-  const frame={image:c,mask:null,fullFrame:false,points:[],pending:true,showMask:false,breedGuess:null,note:'Photo saved. AI analysis queued.'};
+  const frame={image:c,mask:null,fullFrame:false,points:[],pending:true,showMask:false,note:'Photo saved. AI analysis queued.'};
   state[v]=frame;renderView(v);refresh();
   // Capture is immediate. The queue serializes inference without blocking the live camera.
   inferenceQueue=inferenceQueue.catch(()=>{}).then(async()=>{
@@ -160,16 +214,16 @@ function scan(v,c){
       if(state[v]!==frame)return;
       const ok=result&&result.count>Math.max(250,result.w*result.h*.012);
       if(ok){
-        frame.mask=result;frame.fullFrame=!(result.y0<=1||result.y1>=result.h-2||result.x0<=1||result.x1>=result.w-2||result.y1-result.y0<result.h*(isHuman?.35:.17));frame.note=frame.fullFrame?'AI silhouette detected.':'Subject detected; body cropped or small. Quick reference still available.';
+        frame.mask=result;frame.fullFrame=!(result.y0<=1||result.y1>=result.h-2||result.x0<=1||result.x1>=result.w-2||result.y1-result.y0<result.h*(isHuman?.35:.17));frame.note=frame.fullFrame?'AI silhouette detected.':'Subject detected, but body is cropped or too small. Retake with feet visible.';
       }else frame.note=isHuman?'No usable person silhouette. Try a clearer full-body photo.':'No supported AI silhouette; you can mark anatomy manually.';
     }catch(e){if(state[v]===frame)frame.note=isHuman?'AI could not run. Reconnect to the internet and capture/upload again.':'AI unavailable; manual marking still works.'}
-    finally{if(state[v]===frame){frame.pending=false;renderView(v);refresh();if(kind==='dog'&&estimateMode==='quick'&&frame.mask&&$('dogBreed').value==='auto'&&!views.some(key=>state[key]!==frame&&state[key]?.breedPromise)){frame.breedPromise=classifyDog(frame).then(r=>{if(state[v]===frame)frame.breedGuess=r;return r});}}}
+    finally{if(state[v]===frame){frame.pending=false;renderView(v);refresh()}}
   });
 }
 function renderView(v){const s=state[v];if(!s)return;const canvas=$(v+'Canvas'),ctx=canvas.getContext('2d');canvas.width=s.image.width;canvas.height=s.image.height;ctx.drawImage(s.image,0,0);$(v+'Preview').classList.add('filled');if(s.mask&&s.showMask){const m=s.mask,overlay=document.createElement('canvas');overlay.width=m.w;overlay.height=m.h;const oc=overlay.getContext('2d');const im=oc.createImageData(m.w,m.h);for(let i=0;i<m.mask.length;i++)if(m.mask[i]){im.data[i*4]=18;im.data[i*4+1]=226;im.data[i*4+2]=173;im.data[i*4+3]=91}oc.putImageData(im,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(overlay,0,0,canvas.width,canvas.height);ctx.imageSmoothingEnabled=true}
 if(!human()&&manualMode&&v!=='back'){const colors=['#fff','#ffda74','#51f1c0'];for(let j=0;j<s.points.length;j+=2){const a=s.points[j],b=s.points[j+1];if(b){ctx.strokeStyle=colors[j/2];ctx.lineWidth=Math.max(3,canvas.width/200);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}s.points.forEach((p,i)=>{ctx.fillStyle=colors[(i/2)|0];ctx.strokeStyle='#12352e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,Math.max(5,canvas.width/100),0,2*Math.PI);ctx.fill();ctx.stroke();ctx.font='bold '+Math.max(12,canvas.width/38)+'px system-ui';ctx.fillStyle='#12352e';ctx.fillText(String(i+1),p.x+8,p.y-8)})}
 const marking=!human()&&manualMode&&v!=='back';
-const ready=v==='back'?!s.pending:needsAI()?!!s.mask&&(estimateMode==='quick'||s.fullFrame!==false):s.points.length===markSteps[v].length;
+const ready=v==='back'?!s.pending:needsAI()?!!s.mask&&s.fullFrame!==false:s.points.length===markSteps[v].length;
 const tag=$(v+'Tag');tag.textContent=s.pending?'Analyzing…':ready?'✓ Ready':marking?'Mark points':'Retake photo';
 tag.classList.toggle('ok',ready&&!s.pending);tag.classList.toggle('retake',!s.pending&&!ready&&!marking);
 $(v+'Undo').hidden=!marking||s.points.length===0;
@@ -178,14 +232,14 @@ $(v+'Preview').classList.toggle('marking',marking&&!ready);
 const guide=$(v+'Guide');guide.hidden=!marking||ready;
 guide.textContent='';
 if(marking&&!ready){const strong=document.createElement('strong');strong.textContent='Tap '+(s.points.length+1)+' of '+markSteps[v].length+': '+markSteps[v][s.points.length];const hint=document.createElement('small');hint.textContent='Tap this location on the photo. The numbered dot shows the point already placed.';guide.append(strong,hint)}
-$(v+'Note').textContent=v==='back'?(human()?'Optional back view.':'Back photo is not required for this estimate.'):marking?(ready?'✓ All measurement points marked.':'Follow the instruction above; the color and number identify completed points.'):s.pending?'Analyzing this photo. No action needed.':s.mask?(estimateMode==='detailed'&&s.fullFrame===false?'Full body cropped. Retake or choose Quick guess.':'✓ Subject detected. Nothing to review.'):s.note;
+$(v+'Note').textContent=v==='back'?(human()?'Optional back view.':'Back photo is not required for this estimate.'):marking?(ready?'✓ All measurement points marked.':'Follow the instruction above; the color and number identify completed points.'):s.pending?'Analyzing this photo. No action needed.':s.mask?(s.fullFrame===false?'Full body cropped. Retake with the entire body visible.':'✓ Subject detected. Nothing to review.'):s.note;
 }
 function mark(v,e){if(human()||!manualMode||v==='back'||busy||!state[v]||state[v].points.length>=markSteps[v].length)return;const c=$(v+'Canvas'),r=c.getBoundingClientRect();const scale=Math.min(r.width/c.width,r.height/c.height),left=(r.width-c.width*scale)/2,top=(r.height-c.height*scale)/2;const x=(e.clientX-r.left-left)/scale,y=(e.clientY-r.top-top)/scale;if(x<0||y<0||x>c.width||y>c.height)return;state[v].points.push({x,y});renderView(v);invalidate()}
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function humanEstimate(front,side,height,back=null){const f=front.mask,s=side.mask,bk=back?.mask;const bh=bk?bk.y1-bk.y0+1:0,bx=bk?height/bh:0;const fh=f.y1-f.y0+1,sh=s.y1-s.y0+1;const fx=height/fh,sy=height/sh;let volume=0;for(let i=0;i<180;i++){const t=(i+.5)/180;const frontWidth=f.widths[Math.min(f.y1,f.y0+Math.floor(t*fh))]*fx;const backWidth=bk?bk.widths[Math.min(bk.y1,bk.y0+Math.floor(t*bh))]*bx:frontWidth;const a=(frontWidth+backWidth)/2;const b=s.widths[Math.min(s.y1,s.y0+Math.floor(t*sh))]*sy;volume+=Math.PI/4*a*b*height/180}let kg=volume/1000;const width=(f.x1-f.x0+1)*fx,depth=(s.x1-s.x0+1)*sy;if(width<15||depth<10||depth>width*1.25||kg<15||kg>350)throw Error('The two silhouettes do not form a plausible adult body. Check height, angle, and full-body framing.');return {kg,method:'DeepLab AI silhouette + elliptical cross-section volume proxy (approximate density 1 kg/L). '+(bk?'Front and back widths averaged.':back?'Back photo did not produce a usable silhouette; front and side used.':'Front and side used.'),metrics:[['Height',height+' cm'],['Volume proxy',(volume/1000).toFixed(1)+' L'],['Front width',width.toFixed(1)+' cm'],['Side width',depth.toFixed(1)+' cm']]}}
 function ellipseGirth(w,d){const a=w/2,b=d/2;return Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)))}
 function animalEstimate(front,side,height,sp){const f=front.points,s=side.points,fh=distance(f[0],f[1]),sh=distance(s[0],s[1]);if(fh<25||sh<25)throw Error('Height calibration is too short. Mark the withers and ground accurately.');const fs=height/fh,ss=height/sh;const width=distance(f[2],f[3])*fs,depth=distance(s[4],s[5])*ss,length=distance(s[2],s[3])*ss;return weightFromAnimalDimensions(width,depth,length,height,sp,false)}
-function weightFromAnimalDimensions(width,depth,length,height,sp,auto){if(Math.min(width,depth,length)<2||width>height*1.8||depth>height*1.5||length>height*4)throw Error(auto?'The AI measurements look inconsistent. Retake front and side photos or use guided manual measurements.':'Landmarks appear inconsistent. Undo the last markings or retake photos.');const girth=ellipseGirth(width,depth);let kg,method;if(sp==='cattle'||sp==='buffalo'){kg=girth*girth*length/10840;method=(sp==='buffalo'?'Cattle equation adapted to buffalo (not validated). ':'Cattle heart-girth and length equation. ')+'Girth is approximated from two camera views, not directly measured.'}else if(sp==='pig'){kg=girth*girth*length*0.45359237/(Math.pow(2.54,3)*400);method='Swine heart-girth and length equation; camera-derived girth is an elliptical approximation.'}else{const trunkLitres=Math.PI/4*width*depth*length/1000;kg=trunkLitres*.93;method='Unvalidated trunk volume proxy for '+sp+' (elliptical cross-section, assumed density/shape factor 0.93 kg/L). Breed and anatomy may substantially change the result.'}if(!Number.isFinite(kg)||kg<.3||kg>2500)throw Error('Estimated result is outside the prototype range. Check markings and height.');return {kg,method:(auto?'Automatic silhouette geometry (rough, unvalidated anatomical approximations). ':'Guided manual measurements. ')+method,metrics:[['Heart girth',girth.toFixed(1)+' cm'],['Torso length',length.toFixed(1)+' cm'],['Chest width',width.toFixed(1)+' cm'],['Chest depth',depth.toFixed(1)+' cm']]}}
+function weightFromAnimalDimensions(width,depth,length,height,sp,auto){if(Math.min(width,depth,length)<2||width>height*1.8||depth>height*1.5||length>height*4)throw Error(auto?'The AI measurements look inconsistent. Retake front and side photos or use guided points.':'Landmarks appear inconsistent. Undo the last markings or retake photos.');const girth=ellipseGirth(width,depth);const key=activeModel();if(researchModels[key]&&['sahiwal','karan','murrah'].includes(key)){const r=regressionEstimate(key,{height,length,girth},true);r.metrics.push(['Camera chest width',width.toFixed(1)+' cm'],['Camera chest depth',depth.toFixed(1)+' cm']);return r}let kg,method;if(sp==='cattle'||sp==='buffalo'){kg=girth*girth*length/10840;method=(sp==='buffalo'?'Cattle equation adapted to buffalo (not validated). ':'Cattle heart-girth and length equation. ')+'Girth is approximated from two camera views, not directly measured.'}else if(sp==='pig'){kg=girth*girth*length*0.45359237/(Math.pow(2.54,3)*400);method='Swine heart-girth and length equation; camera-derived girth is an elliptical approximation.'}else{const trunkLitres=Math.PI/4*width*depth*length/1000;kg=trunkLitres*.93;method='Unvalidated trunk volume proxy for '+sp+' (elliptical cross-section, assumed density/shape factor 0.93 kg/L). Breed and anatomy may substantially change the result.'}if(!Number.isFinite(kg)||kg<.3||kg>2500)throw Error('Estimated result is outside the prototype range. Check markings and height.');return {kg,method:(auto?'Automatic silhouette geometry (rough, unvalidated anatomical approximations). ':'Guided manual measurements. ')+method,metrics:[['Heart girth',girth.toFixed(1)+' cm'],['Torso length',length.toFixed(1)+' cm'],['Chest width',width.toFixed(1)+' cm'],['Chest depth',depth.toFixed(1)+' cm']]}}
 function percentile(values,p){const n=values.filter(Number.isFinite).sort((a,b)=>a-b);return n.length?n[Math.round((n.length-1)*p)]:0}
 function longestRun(bits){let a=-1,b=-1,bestA=-1,bestB=-1;for(let i=0;i<=bits.length;i++){if(i<bits.length&&bits[i]){if(a<0)a=i;b=i}else if(a>=0){if(b-a>bestB-bestA||bestA<0){bestA=a;bestB=b}a=b=-1}}return [bestA,bestB]}
 function animalAutoEstimate(front,side,height,sp){
@@ -198,7 +252,7 @@ function animalAutoEstimate(front,side,height,sp){
  // Estimate the side trunk as the longest run of columns with substantial contiguous mass in the upper/middle body band.
  const cols=[],tops=[];for(let x=m.x0;x<=m.x1;x++){let first=-1,longest=0,run=0;for(let y=m.y0;y<=m.y1;y++){if(m.mask[y*m.w+x]){if(first<0)first=y;run++;longest=Math.max(longest,run)}else run=0}cols.push(longest);tops.push(first)}
  const substantial=cols.map(v=>v>=sh*.32);const [a,b]=longestRun(substantial);
- if(a<0||b-a+1<sw*.31)throw Error('The AI could not isolate the torso. Try a clearer side photo or use guided manual measurements.');
+ if(a<0||b-a+1<sw*.31)throw Error('The AI could not isolate the torso. Try a clearer side photo or use guided points.');
  const lenPx=b-a+1,innerA=a+Math.floor(lenPx*.15),innerB=b-Math.floor(lenPx*.15);
  const witherY=percentile(tops.slice(innerA,innerB+1).filter(v=>v>=0),.15);
  const sideScale=height/(m.y1-witherY+1);
@@ -209,7 +263,7 @@ function animalAutoEstimate(front,side,height,sp){
  const chestPx=percentile(widths,.65);
  const frontScale=height/(f.y1-topBand+1);
  const width=chestPx*frontScale,length=lenPx*sideScale,depth=torsoDepth;
- if(![width,depth,length].every(Number.isFinite)||width<height*.10||depth<height*.12||length<height*.35)throw Error('Automatic body proportions are unclear. Retake both views or use guided manual measurements.');
+ if(![width,depth,length].every(Number.isFinite)||width<height*.10||depth<height*.12||length<height*.35)throw Error('Automatic body proportions are unclear. Retake both views or use guided points.');
  return weightFromAnimalDimensions(width,depth,length,height,sp,true);
 }
 function chickenAutoEstimate(front,side,height){
@@ -225,7 +279,7 @@ function chickenAutoEstimate(front,side,height){
  const length=(b-a+1)*sideScale,depth=percentile(cols.slice(a,b+1),.55)*sideScale;
  const litres=Math.PI/6*length*width*depth/1000;
  const kg=litres*.65;
- if(!Number.isFinite(kg)||kg<=0||kg>20)throw Error('The poultry geometry is inconsistent. Retake the photos or use tape measurements.');
+ if(!Number.isFinite(kg)||kg<=0||kg>20)throw Error('The poultry geometry is inconsistent. Retake the photos or use Measurement models.');
  return {kg,method:'Bird silhouette volume proxy. Experimental effective factor 0.65 kg/L accounts roughly for visible feathered shape; it is not a trained poultry weight model.',metrics:[['Torso length',length.toFixed(1)+' cm'],['Chest width',width.toFixed(1)+' cm'],['Torso depth',depth.toFixed(1)+' cm']]};
 }
 function tapeEstimate(t,sp){
@@ -236,81 +290,59 @@ function tapeEstimate(t,sp){
  if(!Number.isFinite(kg)||kg<=0||kg>2500)throw Error('These tape measurements give an implausible estimate. Check the units and measurements.');
  return {kg,method,metrics:[['Measured circumference',girth+' cm'],['Measured torso length',length+' cm']]};
 }
-function cropDetected(frame){
- const m=frame.mask,c=frame.image;if(!m)return c;
- const x=Math.max(0,Math.floor((m.x0-5)*c.width/m.w)),y=Math.max(0,Math.floor((m.y0-5)*c.height/m.h));
- const w=Math.min(c.width-x,Math.max(1,Math.ceil((m.x1-m.x0+11)*c.width/m.w))),h=Math.min(c.height-y,Math.max(1,Math.ceil((m.y1-m.y0+11)*c.height/m.h)));
- const cropped=document.createElement('canvas');cropped.width=w;cropped.height=h;cropped.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h);return cropped;
-}
-async function classifyDog(frame){
- try{
-  if(!window.mobilenet)return null;
-  if(!breedModelPromise)breedModelPromise=mobilenet.load({version:2,alpha:.5}).catch(e=>{breedModelPromise=null;throw e});
-  const classifier=await breedModelPromise,predictions=await classifier.classify(cropDetected(frame),3);
-  const best=predictions[0];if(!best||best.probability<.35)return null;
-  const name=best.className.toLowerCase().replace(/-/g,' ');
-  const key=Object.keys(breedRefs).find(k=>name.includes(k));
-  return key?{key,probability:best.probability}:null;
- }catch(e){return null}
-}
 function similarPhoto(a,b){
  try{const sample=img=>{const c=document.createElement('canvas');c.width=16;c.height=16;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,16,16);return ctx.getImageData(0,0,16,16).data};const x=sample(a.image),y=sample(b.image);let delta=0;for(let i=0;i<x.length;i+=4)delta+=(Math.abs(x[i]-y[i])+Math.abs(x[i+1]-y[i+1])+Math.abs(x[i+2]-y[i+2]))/(3*255);return delta/256<.055}catch(e){return false}
 }
-async function quickReference(sp,frame){
- let selected=sp==='dog'?$('dogBreed').value:'auto',breed=null,source=null;
- if(sp==='dog'){
-   if(selected!=='auto'&&selected!=='other')breed=selected;
-   else if(selected==='auto'){
-     const candidate=views.map(v=>state[v]).find(x=>x?.breedGuess||x?.breedPromise)||frame;
-     if(!candidate.breedPromise)candidate.breedPromise=classifyDog(candidate).then(r=>{candidate.breedGuess=r;return r});
-     const guess=candidate.breedGuess||await Promise.race([candidate.breedPromise,new Promise(resolve=>setTimeout(()=>resolve(null),4200))]);
-     if(guess?.key)breed=guess.key;
-   }
-   if(breed&&breedRefs[breed]){const [lo,hi,name,url]=breedRefs[breed];source=url;return {reference:true,range:[lo*.45359237,hi*.45359237],label:name,source,method:(selected==='auto'?'Possible breed identified by image classification: ':'Selected breed: ')+name+'. Adult breed standard range only. It does not measure this individual’s weight; actual weight may be outside this range.'}}
+
+function regressionEstimate(key,values,photo=false){
+ const model=researchModels[key];
+ if(!model)throw Error('Choose a supported model.');
+ if(key==='lorenz'){
+  const ranges=values.sex==='male'?[[154,192],[71,128],[78,123]]:[[144,180],[68,148],[83,132]];
+  if(!['male','female'].includes(values.sex)||![values.height,values.waist,values.hip].every((x,i)=>x>=ranges[i][0]&&x<=ranges[i][1]))throw Error('These measurements fall outside the study’s validated input ranges. Try the camera model instead; do not extrapolate this formula.');
  }
- return {reference:true,range:adultExamples[sp],label:sp==='chicken'?'Adult chicken (illustrative)':sp[0].toUpperCase()+sp.slice(1)+' (illustrative)',source:null,method:'The subject was detected, but this photo does not provide enough size information for an individual weight estimate. The broad illustrative adult-size range is a reference only, not a prediction interval. Use a measured height and distinct standing front and side photos, or animal tape measurements, for a calibrated estimate.'};
-}
-function displayReference(result){
- lastWeight=null;$('resultTitle').textContent='Quick reference guess';$('resultBasis').textContent='Subject detected · weight not measured';$('resultUnit').textContent='kg';
- const fmt=x=>x<10?x.toFixed(1):Math.round(x).toString();$('kg').textContent=fmt(result.range[0])+'–'+fmt(result.range[1]);
- const range=$('guessRange');range.hidden=false;range.replaceChildren();const label=document.createElement('strong');label.textContent=result.label;const description=document.createElement('span');description.textContent='Reference range, not an individualized weight. Actual weight may fall outside it.';range.append(label,description);
- $('method').textContent=result.method;
- if(result.source){const a=document.createElement('a');a.href=result.source;a.target='_blank';a.rel='noreferrer';a.style.color='#c7f5e6';a.textContent=' View breed standard.';$('method').append(a)}
- $('metrics').replaceChildren();$('actualWrap').hidden=true;$('errorMsg').textContent='';
- $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ if(key==='cobbHeight'&&(values.height<5||values.height>65))throw Error('Check the measured standing back height in centimeters.');
+ if(key==='cobbShank'&&(values.girth<.5||values.girth>15))throw Error('Check the shank circumference in centimeters, not millimeters.');
+ const kg=model.fit(values);
+ if(!Number.isFinite(kg)||kg<=0||kg>(key.startsWith('cobb')?12:key==='lorenz'?350:2000))throw Error('The model cannot estimate reliably from these dimensions. Check units and model suitability.');
+ const names={height:'Height',tapeLength:'Body length',tapeGirth:key==='cobbShank'?'Shank circumference':'Heart girth',waist:'Waist circumference',hip:'Hip circumference'};
+ const keys={height:'height',tapeLength:'length',tapeGirth:'girth',waist:'waist',hip:'hip'};
+ return {kg,source:model.source,method:model.name+'. '+model.description+(photo?' Girth and length were inferred from silhouettes, not measured; the published study performance cannot be assumed here.':' Study fit is not a guarantee of individual accuracy.'),metrics:model.fields.filter(x=>keys[x]).map(x=>[names[x],Number(values[keys[x]]).toFixed(1)+' cm'])};
 }
 async function calculateEstimate(){
  if(busy)return;
- busy=true;refresh();setMessage('estimateMsg','Estimating…');setMessage('reviewMsg','Estimating…');
+ busy=true;refresh();for(const id of ['estimateMsg','reviewMsg','measurementMsg'])setMessage(id,'Estimating…');
+ let failure='';
  try{
-  if(!validHeight()||!validTape())throw Error('Check the optional measurements, or leave them blank.');
-  const direct=tapeValues(),sp=human()?'human':species();
-  const scenario=sizeScenarios[sp],known=measuredHeight(),h=known||scenario[1],quick=estimateMode==='quick';
+  const photo=photoMode(),sp=spNow(),key=activeModel(),values=inputData();
+  if(!inputsReady()){
+    if(photo){$('height').scrollIntoView({behavior:'smooth',block:'center'});$('height').focus();throw Error('Enter the subject’s known or approximate height. A photo alone cannot determine absolute size.');}
+    throw Error('Enter valid dimensions for the selected model.');
+  }
   let result;
-  if(direct)result=tapeEstimate(direct,sp);
-  else if(quick){
-    const frame=views.map(v=>state[v]).find(x=>x?.mask&&!x.pending);if(!frame)throw Error('Take or upload one clear photo first.');
-    if(!(sp==='dog'&&$('dogBreed').value!=='auto'&&$('dogBreed').value!=='other')&&state.front?.mask&&state.side?.mask&&state.front.fullFrame&&state.side.fullFrame&&!similarPhoto(state.front,state.side)){
-      try{result=human()?humanEstimate(state.front,state.side,h,state.back?.fullFrame?state.back:null):animalAutoEstimate(state.front,state.side,h,sp)}catch(e){/* Quick mode intentionally falls back to a reference guess. */}
-    }
-    if(!result){setMessage('estimateMsg',sp==='dog'?'Checking possible breed…':'Preparing rough reference…');result=await quickReference(sp,frame);displayReference(result);return}
-  }else if(human())result=humanEstimate(state.front,state.side,h,state.back?.fullFrame?state.back:null);
-  else if(manualMode)result=animalEstimate(state.front,state.side,h,sp);
-  else result=animalAutoEstimate(state.front,state.side,h,sp);
-  lastWeight=result.kg;const unscaled=!direct&&!known;
-  $('resultTitle').textContent=unscaled?'Quick weight guess':'Calibrated weight estimate';$('actualWrap').hidden=false;$('resultUnit').textContent='kg';
-  $('resultBasis').textContent=direct?'Tape measurements · no AI scale':unscaled?'Assumed size · rough guess':'Measured height · image geometry';
-  $('kg').textContent=result.kg>=10?Math.round(result.kg).toString():result.kg.toFixed(1);
-  const range=$('guessRange');range.hidden=!unscaled;range.replaceChildren();
-  if(unscaled){const low=result.kg*Math.pow(scenario[0]/h,3),high=result.kg*Math.pow(scenario[2]/h,3),caption=document.createElement('strong'),description=document.createElement('span');const fmt=x=>x<10?x.toFixed(1):Math.round(x).toString();caption.textContent=fmt(low)+'–'+fmt(high)+' kg';description.textContent='Illustrative size scenarios if height is '+scenario[0]+'–'+scenario[2]+' cm. Central guess assumes '+h+' cm; this is not a confidence interval.';range.append(caption,description)}
-  $('method').textContent=(unscaled?'Absolute scale is unknown. ':'')+result.method;
-  $('metrics').replaceChildren(...[...(!direct?[['Scale height',h+' cm'+(known?' measured':' assumed')]]:[]),...result.metrics.filter(([key])=>key!=='Height')].map(([key,val])=>{const d=document.createElement('div');d.className='metric';const l=document.createElement('small');l.textContent=key;const n=document.createElement('strong');n.textContent=val;d.append(l,n);return d}));
+  if(photo){
+   if(!isPhotoReady())throw Error('Capture two distinct, full-body front and side photos first.');
+   if(similarPhoto(state.front,state.side))throw Error('These photos appear too similar. Keep the front photo and retake Side with the subject turned 90°.');
+   result=human()?humanEstimate(state.front,state.side,values.height,state.back?.fullFrame?state.back:null):manualMode?animalEstimate(state.front,state.side,values.height,sp):animalAutoEstimate(state.front,state.side,values.height,sp);
+  }else result=key==='tape'?tapeEstimate(values,sp):regressionEstimate(key,values,false);
+  if(!Number.isFinite(result.kg)||result.kg<=0)throw Error('No reliable result from these inputs.');
+  lastWeight=result.kg;
+  const approx=photo&&$('heightSource').value==='approx';
+  $('resultTitle').textContent=photo?'Experimental camera estimate':key==='tape'?'Measurement estimate':'Published regression estimate';
+  $('actualWrap').hidden=false;$('resultUnit').textContent='kg';
+  $('resultBasis').textContent=photo?(approx?'Approximate height · low reliability':'Known height · experimental geometry'):key==='tape'?'Measured dimensions':'Published regression · measured dimensions';
+  $('kg').textContent=result.kg>=10?Math.round(result.kg).toString():result.kg<1?result.kg.toFixed(2):result.kg.toFixed(1);
+  $('guessRange').hidden=true;$('guessRange').replaceChildren();
+  $('method').textContent=(approx?'Height is approximate, so weight can be substantially wrong. ':'')+result.method;
+  if(result.source){const a=document.createElement('a');a.href=result.source;a.target='_blank';a.rel='noreferrer';a.style.color='#c7f5e6';a.textContent=' Study source.';$('method').append(a)}
+  $('metrics').replaceChildren(...[...(photo?[['Scale height',values.height+' cm'+(approx?' (approx.)':'')]]:[]),...result.metrics.filter(([key])=>!photo||key!=='Height')].map(([key,val])=>{const d=document.createElement('div');d.className='metric';const l=document.createElement('small');l.textContent=key;const n=document.createElement('strong');n.textContent=val;d.append(l,n);return d}));
   $('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){setMessage('estimateMsg',e.message||'Unable to calculate estimate.',true);setMessage('reviewMsg',e.message||'Unable to calculate estimate.',true);return}
- finally{busy=false;const error=$('estimateMsg').style.color==='rgb(154, 81, 22)'||$('estimateMsg').style.color==='#9a5116';const message=$('estimateMsg').textContent;refresh();if(error){setMessage('estimateMsg',message,true);setMessage('reviewMsg',message,true)}}
+ }catch(e){failure=e.message||'Unable to calculate estimate.'}
+ finally{busy=false;refresh();if(failure){for(const id of ['estimateMsg','reviewMsg','measurementMsg'])setMessage(id,failure,true)}}
 }
-$('estimate').onclick=calculateEstimate;$('reviewEstimate').onclick=calculateEstimate;
+$('estimate').onclick=calculateEstimate;$('reviewEstimate').onclick=calculateEstimate;$('measurementEstimate').onclick=calculateEstimate;
 $('actual').oninput=()=>{const a=Number($('actual').value);$('errorMsg').textContent=a>0&&lastWeight!==null?'Difference: '+Math.abs(lastWeight-a).toFixed(1)+' kg ('+(Math.abs(lastWeight-a)/a*100).toFixed(1)+'% absolute error).':''};
-buildCards();
+config();
 </script>
 </body></html>
+
